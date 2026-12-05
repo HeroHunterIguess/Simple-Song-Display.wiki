@@ -22,7 +22,7 @@ The information is encoded with UTF-8, and is sent as one large message.
 
 - artURL is the url to the album cover art. The link is sent as text for that.
 - length is the total length of the song in seconds.
-- is_playing is either `true` or `false`.
+- is_playing is either `True` or `False`.
 - position is the current player position in the song, also in seconds.
 
 The rest is self explanatory.
