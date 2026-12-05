@@ -26,3 +26,8 @@ The information is encoded with UTF-8, and is sent as one large message.
 - position is the current player position in the song, also in seconds.
 
 The rest is self explanatory.
+
+## Miscellaneous info
+
+Untested music players may cause issues with the data (if the player does not provide certain things to `playerctl`) and cause a crash on the server end.
+
