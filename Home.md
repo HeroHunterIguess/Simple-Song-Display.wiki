@@ -4,6 +4,6 @@ This wiki contains more specific information and documentation about Simple Song
 
 A basic overview of the program can be found in `README.md`
 
-## Pages:
+## Pages
 - [Server](https://github.com/HeroHunterIguess/Simple-Song-Display/wiki/Server)
 
