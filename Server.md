@@ -6,7 +6,7 @@ The server hosts this information on a TCP socket on port 7463. Each 0.4 seconds
 
 The current server only supports a single client at a time. 
 
-# Information format
+## Information format
 
 The information is encoded with UTF-8, and is sent as one large message. 
 
@@ -27,7 +27,7 @@ The information is encoded with UTF-8, and is sent as one large message.
 
 The rest is self explanatory.
 
-# Miscellaneous info
+## Miscellaneous info
 
 Untested music players may cause issues with the data (if the player does not provide certain things to `playerctl`) and cause a crash on the server end.
 
