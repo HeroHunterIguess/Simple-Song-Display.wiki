@@ -48,6 +48,10 @@ is_playing\n
 Finally, the simplest packet is "o". 
 Right before a server goes offline it sends just an "o" to indicate that the client can disconnect.
 
+***
+
+If a song is playing as normal, then nothing will be sent.
+
 ## Miscellaneous info
 
 Untested music players may cause issues with the data (if the player does not provide certain things to `playerctl`) and cause a crash on the server end.
