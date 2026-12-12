@@ -1,6 +1,6 @@
 # Simple Song Server specifics
 
-The Simple Song Server runs on a Linux computer and uses `playerctl` through a `subprocess` call to get information about the media currently playing. `playerctl` retrieves information about what is currently playing, and the server and assumes it is a song. 
+The Simple Song Server runs on a Linux computer and uses `playerctl` through a `subprocess` call to get information about the media currently playing. `playerctl` retrieves information about what is currently playing, and the server assumes it is a song. 
 
 The server hosts this information on a TCP socket on port 7463. Each 0.4 seconds it retrieves the information, then will determine if anything (other than position, less than 1 second) has changed, and if so formats it and sends it to the client in one of two types of packets. 
 
