@@ -4,7 +4,7 @@
 
 The Simple Song Server runs on a Linux computer and uses `playerctl` through a `subprocess` call to get information about the media currently playing. `playerctl` retrieves information about what is currently playing, and the server and assumes it is a song. 
 
-The server hosts this information on a TCP socket on port 7463. Each 0.4 seconds it retrieves the information, formats it and sends it to the connected client. 
+The server hosts this information on a TCP socket on port 7463. Each 0.4 seconds it retrieves the information, then will determine if anything (other than position, less than 1 second) has changed, and if so formats it and sends it to the client in one of two types of packets. 
 
 The current server only supports a single client at a time. 
 
@@ -12,15 +12,20 @@ The current server only supports a single client at a time.
 
 The information is encoded with UTF-8, and is sent as one large message. 
 
-- title
-- artist
-- artURL
-- length
-- is_playing
-- album
-- position
+There are 3 different packets the server can send:
+s, n, or o
 
-**Each of these pieces of information is separated by a newline (\n) character.**
+"s" is the packet that sends information of a new song coming on. It is in the following format:
+```
+s\n
+is_playing\n
+title\n
+artist\n
+artURL\n
+album\n
+length\n
+position\n
+```
 
 - artURL is the url to the album cover art. The link is sent as text for that.
 - length is the total length of the song in seconds.
@@ -29,7 +34,21 @@ The information is encoded with UTF-8, and is sent as one large message.
 
 The rest is self explanatory.
 
-**If no song is currently playing, all this data is set to just be "null_data".**
+***If the media player is closed, and the server detects that now nothing is playing, then all of this info will be sent as "null_data"***
+
+***
+
+"n" is the next most common packet, which is sent whenever a song is either paused, or the position changes by more than 1 second. It is sent with the following format:
+```
+n\n
+position\n
+is_playing\n
+```
+
+***
+
+Finally, the simplest packet is "o". 
+Right before a server goes offline it sends just an "o" to indicate that the client can disconnect.
 
 ## Miscellaneous info
 
