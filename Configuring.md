@@ -4,7 +4,7 @@ The server and client each have their own [TOML](https://toml.io/en/) config fil
 
 These config files are initialized with a default config when the program runs for the first time. If you remove any values from these configs then it will use the default value. 
 
-The syntax must follow the rules of TOML, and if you don't then it will probably cause the program to crash or otherwise break.
+The syntax must follow the rules of toml, and if you don't then it will probably cause the program to crash or otherwise break. You can read about the syntax toml [here](https://toml.io/en/v1.1.0). Simple Song Display uses Python's tomllib to parse it.
 
 ## client.toml
 
