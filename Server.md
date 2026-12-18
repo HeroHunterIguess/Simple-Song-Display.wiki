@@ -1,4 +1,4 @@
-# Simple Song Server specifics
+# Simple Song Server Specifics
 
 The Simple Song Server runs on a Linux computer and uses `playerctl` through a `subprocess` call to get information about the media currently playing. `playerctl` retrieves information about what is currently playing, and the server assumes it is a song. 
 
