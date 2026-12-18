@@ -6,4 +6,4 @@ A basic overview of the program can be found in `README.md`
 
 ## Pages
 - [Server](https://github.com/HeroHunterIguess/Simple-Song-Display/wiki/Server)
-
+- [Configuring](https://github.com/HeroHunterIguess/Simple-Song-Display/wiki/Configuring)
